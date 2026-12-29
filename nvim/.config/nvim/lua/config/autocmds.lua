@@ -17,19 +17,8 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "neotodo", "markdown" },
   callback = function(ev)
-    -- Disable cursortab completions for these filetypes
-    local ok, cfg = pcall(function()
-      return require("cursortab.config").get()
-    end)
-    if ok and cfg then
-      local filetypes = cfg.behavior.ignore_filetypes
-      for _, ft in ipairs(filetypes) do
-        if ft == ev.match then
-          return
-        end
-      end
-      table.insert(filetypes, ev.match)
-    end
+    -- Disable sidekick next edit suggestions for these filetypes
+    vim.b[ev.buf].sidekick_nes = false
   end,
 })
 
