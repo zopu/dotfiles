@@ -16,16 +16,12 @@
         <string>8000</string>
     </array>
 
-    <!-- Start at login and keep it alive (restart if it crashes or is killed). -->
+    <!-- On demand only: not started at login, not restarted on exit. Start with
+         launchctl kickstart gui/$(id -u)/com.rapid-mlx.zeta -->
     <key>RunAtLoad</key>
-    <true/>
+    <false/>
     <key>KeepAlive</key>
-    <true/>
-
-    <!-- Give MLX/Metal time on a failed start before relaunching, so a
-         crash-loop doesn't hammer the GPU. -->
-    <key>ThrottleInterval</key>
-    <integer>10</integer>
+    <false/>
 
     <!-- Server workload: don't let macOS throttle it as a background task. -->
     <key>ProcessType</key>
